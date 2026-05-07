@@ -1,0 +1,16 @@
+[package]
+name = "round_about"
+version = "0.1.0"
+edition = "2024"
+authors=["oOp<ossama.abboud95@gmail.com>"]
+description = "Fast debugging for Result types and easy conversions between Result and Option"
+license = "MIT OR Apache-2.0"
+readme="README.md"
+keywords = ["debug", "result", "option", "macro"]
+categories = ["development-tools::debugging", "rust-patterns"]
+
+[features]
+default=[]
+unit_error=[]
+
+[dependencies]
