@@ -1,4 +1,3 @@
-
 use round_about::*;
 use std::num::ParseIntError;
 fn main() {
@@ -30,7 +29,6 @@ fn main() {
     }
     */
 
-    
     //super-extra sugar
     let option = round_about!(fini.0 => Option);
     assert_eq!(option, None);

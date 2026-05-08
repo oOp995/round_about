@@ -32,7 +32,7 @@
 ///            //not possible due to our functions
 ///        }
 ///    }
-///     /* 
+///     /*
 ///     if let 1=fini.1{
 ///     }
 ///     
@@ -57,6 +57,7 @@
 #[macro_export]
 macro_rules! dbg_result {
     ($e:expr) => {{
+
         println!("\n---------------------------------------------------------------------");
         println!("----------------------------Debug started----------------------------\n");
         match &$e {
@@ -110,7 +111,7 @@ macro_rules! dbg_result {
         }
         $e
     }};
-    
+
     ($e:expr,$ok_action:ident,$error_action:ident) => {{
         println!("\n---------------------------------------------------------------------");
         println!("----------------------------Debug started----------------------------\n");
@@ -124,6 +125,10 @@ macro_rules! dbg_result {
         println!("----------------------------------------------------------------------\n");
         ($e, tmp)
     }};
+
+    ($x:ident)=>{
+        compile_error!("this macro accepts only result types");
+    }
 }
 
 #[cfg(not(feature = "unit_error"))]
@@ -133,7 +138,7 @@ macro_rules! dbg_result {
 /// - if your perspective is : Ok(always matters), Err(sometimes don't)
 /// then `round_about!` is your mate.
 /// - sometimes you just want an `Option<T>` instead of `Result`
-/// 
+///
 /// ```rust
 /// use round_about::round_about;
 /// use std::num::ParseIntError;
@@ -146,7 +151,7 @@ macro_rules! dbg_result {
 ///
 /// ## round `Option<T>` to `Result<T,()>`
 /// - sometimes you just want to return `Result<T,()>` instead of `Option<T>`.
-/// - notice that unit type `()` does not implement Error trait, so it can't be type erased using `Box<dyn Error>` 
+/// - notice that unit type `()` does not implement Error trait, so it can't be type erased using `Box<dyn Error>`
 /// which is very useful with propogational `?`"
 /// - to use type erase error read next section.
 /// ```rust
@@ -157,7 +162,7 @@ macro_rules! dbg_result {
 ///     assert_eq!(value,12);
 /// }
 /// ```
-/// 
+///
 /// ## round `Option<T>` to `Result<T,UnitError>`
 /// - `round_about::UnitError` is available thru feature `unit_error`
 /// - `round_about::UnitError` implements `std::error::Error` so it can be type-erased
@@ -228,9 +233,9 @@ use std::{error::Error, fmt::Display};
 
 pub struct UnitError;
 #[cfg(feature = "unit_error")]
-impl UnitError{
-    fn getmeta(&self)->String{
-        let fi=file!();
+impl UnitError {
+    fn getmeta(&self) -> String {
+        let fi = file!();
         fi.into()
     }
 }
